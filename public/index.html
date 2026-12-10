@@ -1,539 +1,484 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Akbar's Personal Web</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Ahmad Fadli Akbar | Software Quality Assurance</title>
+    <meta
+      name="description"
+      content="Ahmad Fadli Akbar, Software Quality Assurance: test automation, API and database testing, and performance testing."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.json" />
+    <script>
+      // apply the saved theme before the first paint
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;800&display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body class="antialiased">
-    <div id="hologram-canvas"></div>
+  <body>
+    <a class="skip" href="#about">Skip to content</a>
 
-    <header
-      class="bg-black/30 backdrop-blur-sm fixed top-0 left-0 right-0 z-50"
-    >
-      <div
-        class="container mx-auto px-6 py-4 flex justify-between items-center"
-      >
-        <a href="#home" class="text-xl font-bold hologram-glow"
-          >Akbar's Personal Website</a
-        >
-        <nav class="hidden md:flex space-x-8">
-          <a
-            href="#about"
-            class="hover:text-[#00ffff] transition-colors duration-300"
-            >About</a
-          >
-          <a
-            href="#experience"
-            class="hover:text-[#00ffff] transition-colors duration-300"
-            >Experience</a
-          >
-          <a
-            href="#education"
-            class="hover:text-[#00ffff] transition-colors duration-300"
-            >Education</a
-          >
-          <a
-            href="#projects"
-            class="hover:text-[#00ffff] transition-colors duration-300"
-            >Projects</a
-          >
-          <a
-            href="#sport"
-            class="hover:text-[#00ffff] transition-colors duration-300"
-            >Sport</a
-          >
-          <a
-            href="#contact"
-            class="hover:text-[#00ffff] transition-colors duration-300"
-            >Contact</a
-          >
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a href="#home" class="brand"
+          >Akbar<span class="brand-dot" aria-hidden="true"></span
+        ></a>
+        <nav id="nav" class="nav" aria-label="Main">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#projects">Projects</a>
+          <a href="#sport">Sport</a>
+          <a href="#contact">Contact</a>
         </nav>
-        <a
-          href="#contact"
-          class="hidden md:block bg-cyan-500/20 text-cyan-300 border border-cyan-400 px-4 py-2 rounded-lg hover:bg-cyan-500/40 transition-all duration-300"
-        >
-          Contact Me
-        </a>
-        <button id="mobile-menu-button" class="md:hidden text-2xl">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-6 w-6"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
+        <div class="topbar-actions">
+          <button
+            id="theme-button"
+            class="icon-button"
+            type="button"
+            aria-label="Switch colour theme"
           >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M4 6h16M4 12h16m-7 6h7"
-            />
-          </svg>
-        </button>
-      </div>
-      <div id="mobile-menu" class="hidden md:hidden">
-        <a href="#about" class="block py-2 px-6 text-sm hover:bg-cyan-500/20"
-          >About</a
-        >
-        <a
-          href="#experience"
-          class="block py-2 px-6 text-sm hover:bg-cyan-500/20"
-          >Experience</a
-        >
-        <a
-          href="#education"
-          class="block py-2 px-6 text-sm hover:bg-cyan-500/20"
-          >Education</a
-        >
-        <a href="#projects" class="block py-2 px-6 text-sm hover:bg-cyan-500/20"
-          >Projects</a
-        >
-        <a href="#sport" class="block py-2 px-6 text-sm hover:bg-cyan-500/20"
-          >Sport</a
-        >
-        <a href="#contact" class="block py-2 px-6 text-sm hover:bg-cyan-500/20"
-          >Contact</a
-        >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" />
+              <path class="half" d="M12 4a8 8 0 0 1 0 16z" />
+            </svg>
+          </button>
+          <button
+            id="menu-button"
+            class="icon-button menu-button"
+            type="button"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 8h16M4 16h16" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
     <main>
-      <section
-        id="home"
-        class="h-screen flex items-center justify-center text-center relative"
-      >
-        <div class="z-10 relative px-4">
-          <h1 class="text-5xl md:text-7xl font-bold text-white mb-4">
-            Ahmad Fadli Akbar
-          </h1>
-          <p class="text-xl md:text-2xl text-cyan-300 hologram-glow">
-            Software Quality Assurance
+      <section id="home" class="wrap hero">
+        <div>
+          <h1>Ahmad Fadli Akbar</h1>
+          <p class="role">Software Quality Assurance</p>
+          <p class="lede">
+            I test software end to end, from APIs and databases to automation
+            and performance.
           </p>
-          <div class="mt-8 flex items-center justify-center gap-4">
-            <a
-              href="mailto:afka.akbar@gmail.com"
-              class="inline-block bg-cyan-500 text-gray-900 font-bold py-3 px-8 rounded-full hover:bg-cyan-400 transform hover:scale-105 transition-all duration-300"
+          <div class="actions">
+            <a class="button primary" href="mailto:afka.akbar@gmail.com"
+              >Email me</a
             >
-              Email Me
-            </a>
             <a
+              class="button"
               href="https://drive.google.com/file/d/1XlEe8ug8oKlmTnZhaj-ObcCjQYWkxYA5/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-block bg-cyan-500 text-gray-900 font-bold py-3 px-8 rounded-full hover:bg-cyan-400 transform hover:scale-105 transition-all duration-300"
+              >View my CV</a
             >
-              View My CV
-            </a>
           </div>
+        </div>
+
+        <figure
+          id="runner"
+          class="runner"
+          aria-label="Profile summary shown as an API test result"
+        >
+          <div class="request">
+            <span class="method">GET</span>
+            <span class="url">/ahmad-fadli-akbar</span>
+            <button id="run-button" type="button">Send</button>
+          </div>
+          <div class="response">
+            <span>Test results</span>
+            <span class="status">200 OK</span>
+          </div>
+          <ul class="checks">
+            <li>Tests APIs with Postman and SQL</li>
+            <li>Automates with Katalon Studio and Selenium</li>
+            <li>Load tests with Apache JMeter</li>
+            <li>Software Engineering, Telkom University</li>
+            <li>GPA 3.66 / 4.00</li>
+          </ul>
+          <p class="summary">5 of 5 passed</p>
+        </figure>
+      </section>
+
+      <section id="about" class="wrap section">
+        <h2>About me</h2>
+        <p class="statement">
+          I am a fresh graduate in Software Engineering specializing in Software
+          Quality Assurance, backed by hands-on experience in end-to-end testing
+          across the SDLC &amp; STLC. My technical skillset includes test
+          automation (Katalon Studio, Selenium, GitHub Actions), API &amp;
+          database testing (Postman, SQL), and performance testing with Apache
+          JMeter.
+        </p>
+      </section>
+
+      <section id="skills" class="wrap section">
+        <h2>Skills</h2>
+        <div>
+          <dl class="skills">
+            <div class="skill-row">
+              <dt>Test automation</dt>
+              <dd>
+                <ul>
+                  <li>Katalon Studio</li>
+                  <li>Selenium</li>
+                  <li>Cypress</li>
+                  <li>GitHub Actions</li>
+                </ul>
+              </dd>
+            </div>
+            <div class="skill-row">
+              <dt>API and database</dt>
+              <dd>
+                <ul>
+                  <li>Postman</li>
+                  <li>PostgreSQL</li>
+                  <li>MySQL</li>
+                </ul>
+              </dd>
+            </div>
+            <div class="skill-row">
+              <dt>Performance</dt>
+              <dd>
+                <ul>
+                  <li>JMeter</li>
+                </ul>
+              </dd>
+            </div>
+            <div class="skill-row">
+              <dt>Development</dt>
+              <dd>
+                <ul>
+                  <li>JavaScript</li>
+                  <li>React.js</li>
+                  <li>Node.js</li>
+                  <li>PHP</li>
+                  <li>Laravel</li>
+                  <li>Python</li>
+                  <li>Kotlin</li>
+                  <li>Flutter</li>
+                </ul>
+              </dd>
+            </div>
+            <div class="skill-row">
+              <dt>Tools</dt>
+              <dd>
+                <ul>
+                  <li>Git &amp; GitHub</li>
+                  <li>Docker</li>
+                  <li>Excel</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+          <a
+            class="link"
+            href="https://drive.google.com/drive/folders/1bDcGg454mWevxcU-ZPOGQnYAmWmDRU2f?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Licenses and certifications</a
+          >
         </div>
       </section>
 
-      <div class="container mx-auto px-6 py-12 relative z-10">
-        <section id="about" class="my-16 fade-in-section">
-          <h2 class="text-4xl font-bold text-center mb-12 hologram-glow">
-            About Me
-          </h2>
-          <div
-            class="max-w-3xl mx-auto text-center text-gray-300 text-lg leading-relaxed"
-          >
-            <p>
-              I am a fresh graduate in Software Engineering specializing in
-              Software Quality Assurance, backed by hands-on experience in
-              end-to-end testing across the SDLC & STLC. My technical skillset
-              includes test automation (Katalon Studio, Selenium, GitHub
-              Actions), API & database testing (Postman, SQL), and performance
-              testing with Apache JMeter.
-            </p>
-          </div>
-        </section>
+      <section id="experience" class="wrap section">
+        <h2>Experience</h2>
+        <ol class="entries">
+          <li class="entry is-current">
+            <p class="entry-date">Oct 2026 - Present</p>
+            <div>
+              <h3>IT PO Tester</h3>
+              <p class="entry-org">Swadharma Duta Data, contract</p>
+              <p>
+                Conducted API testing and data validation for Wholesale Digital
+                Channel BNI using Postman and SQL.
+              </p>
+              <a
+                class="link"
+                href="https://photos.app.goo.gl/fn19kkzE4Awqw5G58"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View documentation<span class="sr-only">
+                  for IT PO Tester</span
+                ></a
+              >
+            </div>
+          </li>
+          <li class="entry">
+            <p class="entry-date">Jul 2025 - Aug 2025</p>
+            <div>
+              <h3>Software Quality Assurance</h3>
+              <p class="entry-org">Pos Indonesia, internship</p>
+              <p>
+                Testing the Customs Declaration System application, counter
+                system, and AI chatbot using JMeter and Katalon Studio.
+              </p>
+              <a
+                class="link"
+                href="https://photos.app.goo.gl/4P2iMQQuc7bJKhue8"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View documentation<span class="sr-only">
+                  for Software Quality Assurance</span
+                ></a
+              >
+            </div>
+          </li>
+          <li class="entry">
+            <p class="entry-date">Jul 2024 - Sep 2024</p>
+            <div>
+              <h3>Data Analyst</h3>
+              <p class="entry-org">Telkomsel, internship</p>
+              <p>
+                Analyzing data from 119 districts/cities during 2022-2023 and
+                predicting it for 2024-2025. Checking 3089 mapped network areas
+                on Google Earth.
+              </p>
+              <a
+                class="link"
+                href="https://photos.app.goo.gl/taw97eX5nm4qhbrV7"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View documentation<span class="sr-only">
+                  for Data Analyst</span
+                ></a
+              >
+            </div>
+          </li>
+          <li class="entry">
+            <p class="entry-date">Aug 2023 - Sep 2023</p>
+            <div>
+              <h3>Operation Maintenance</h3>
+              <p class="entry-org">Mitratel, internship</p>
+              <p>
+                Routine maintenance, trouble ticketing system, and determining
+                the NPS (Net Promotion Score) in 38 districts/cities with more
+                than 500 sites.
+              </p>
+              <a
+                class="link"
+                href="https://photos.app.goo.gl/6392QF4kL1eG9jRV8"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View documentation<span class="sr-only">
+                  for Operation Maintenance</span
+                ></a
+              >
+            </div>
+          </li>
+        </ol>
+      </section>
 
-        <section id="skills" class="my-16 fade-in-section">
-          <h2 class="text-4xl font-bold text-center mb-12 hologram-glow">
-            Skills
-          </h2>
-          <div class="max-w-4xl mx-auto flex flex-wrap justify-center gap-4">
-            <span class="skill-tag">Postman</span>
-            <span class="skill-tag">Selenium</span>
-            <span class="skill-tag">Katalon Studio</span>
-            <span class="skill-tag">PostgreSQL</span>
-            <span class="skill-tag">MySQL</span>
-            <span class="skill-tag">Git & GitHub</span>
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">JMeter</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">Laravel</span>
-            <span class="skill-tag">React.js</span>
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">PHP</span>
-            <span class="skill-tag">Flutter</span>
-            <span class="skill-tag">Kotlin</span>
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">Excel</span>
-          </div>
+      <section id="education" class="wrap section">
+        <h2>Education</h2>
+        <ol class="entries">
+          <li class="entry">
+            <p class="entry-date">Sep 2022 - Aug 2026</p>
+            <div>
+              <h3>Telkom University</h3>
+              <p class="entry-org">
+                Bachelor of Software Engineering, Informatics
+              </p>
+              <p>GPA: 3.66 / 4.0</p>
+              <a
+                class="link"
+                href="https://photos.app.goo.gl/FfuV1s8YuguEVBK47"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View documentation<span class="sr-only">
+                  for Telkom University</span
+                ></a
+              >
+            </div>
+          </li>
+        </ol>
+      </section>
 
-          <div class="text-center mt-12">
+      <section id="projects" class="wrap section">
+        <h2>Projects</h2>
+        <ul class="projects">
+          <li>
             <a
-              href="https://drive.google.com/drive/folders/1bDcGg454mWevxcU-ZPOGQnYAmWmDRU2f?usp=sharing"
+              class="project"
+              href="https://github.com/Bizniz-Corp/BizGrow2.0"
               target="_blank"
-              class="documentation-button"
+              rel="noopener noreferrer"
             >
-              Licenses & certifications &rarr;
-            </a>
-          </div>
-        </section>
-
-        <section id="experience" class="my-16 fade-in-section">
-          <h2 class="text-4xl font-bold text-center mb-12 hologram-glow">
-            Experience
-          </h2>
-          <div class="max-w-3xl mx-auto">
-            <div class="relative border-l-2 border-cyan-500/30 pl-10">
-              <div class="mb-10">
-                <div
-                  class="absolute -left-3 w-6 h-6 bg-cyan-500 rounded-full border-4 border-[#050a19]"
-                ></div>
-                <p class="text-sm text-cyan-300">Oct 2026 - Present</p>
-                <h3 class="text-2xl font-bold text-white mt-1">IT PO Tester</h3>
-                <p class="text-lg text-gray-400">
-                  Swadharma Duta Data - Contract
-                </p>
-                <p class="mt-2 text-gray-300">
-                  Conducted API testing and data validation for Wholesale
-                  Digital Channel BNI using Postman and SQL.
-                </p>
-                <div class="mt-4">
-                  <a
-                    href="https://photos.app.goo.gl/fn19kkzE4Awqw5G58"
-                    target="_blank"
-                    class="documentation-button"
-                  >
-                    View Documentation &rarr;
-                  </a>
-                </div>
-              </div>
-              <div class="mb-10">
-                <div
-                  class="absolute -left-3 w-6 h-6 bg-cyan-500 rounded-full border-4 border-[#050a19]"
-                ></div>
-                <p class="text-sm text-cyan-300">Jul 2025 - Aug 2025</p>
-                <h3 class="text-2xl font-bold text-white mt-1">
-                  Software Quality Assurance
-                </h3>
-                <p class="text-lg text-gray-400">Pos Indonesia - Internship</p>
-                <p class="mt-2 text-gray-300">
-                  Testing the Customs Declaration System application, counter
-                  system, and AI chatbot using JMeter and Katalon Studio.
-                </p>
-                <div class="mt-4">
-                  <a
-                    href="https://photos.app.goo.gl/4P2iMQQuc7bJKhue8"
-                    target="_blank"
-                    class="documentation-button"
-                  >
-                    View Documentation &rarr;
-                  </a>
-                </div>
-              </div>
-              <div class="mb-10">
-                <div
-                  class="absolute -left-3 w-6 h-6 bg-cyan-500 rounded-full border-4 border-[#050a19]"
-                ></div>
-                <p class="text-sm text-cyan-300">Jul 2024 - Sep 2024</p>
-                <h3 class="text-2xl font-bold text-white mt-1">Data Analyst</h3>
-                <p class="text-lg text-gray-400">Telkomsel - Internship</p>
-                <p class="mt-2 text-gray-300">
-                  Analyzing data from 119 districts/cities during 2022-2023 and
-                  predicting it for 2024-2025. Checking 3089 mapped network
-                  areas on Google Earth.
-                </p>
-                <div class="mt-4">
-                  <a
-                    href="https://photos.app.goo.gl/taw97eX5nm4qhbrV7"
-                    target="_blank"
-                    class="documentation-button"
-                  >
-                    View Documentation &rarr;
-                  </a>
-                </div>
-              </div>
-              <div class="mb-10">
-                <div
-                  class="absolute -left-3 w-6 h-6 bg-cyan-500 rounded-full border-4 border-[#050a19]"
-                ></div>
-                <p class="text-sm text-cyan-300">Aug 2023 - Sep 2023</p>
-                <h3 class="text-2xl font-bold text-white mt-1">
-                  Operation Maintenance
-                </h3>
-                <p class="text-lg text-gray-400">Mitratel - Internship</p>
-                <p class="mt-2 text-gray-300">
-                  Routine maintenance, trouble ticketing system, and determining
-                  the NPS (Net Promotion Score) in 38 districts/cities with more
-                  than 500 sites.
-                </p>
-                <div class="mt-4">
-                  <a
-                    href="https://photos.app.goo.gl/6392QF4kL1eG9jRV8"
-                    target="_blank"
-                    class="documentation-button"
-                  >
-                    View Documentation &rarr;
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="education" class="my-16 fade-in-section">
-          <h2 class="text-4xl font-bold text-center mb-12 hologram-glow">
-            Education
-          </h2>
-          <div class="max-w-3xl mx-auto">
-            <div class="relative border-l-2 border-cyan-500/30 pl-10">
-              <div class="mb-10">
-                <div
-                  class="absolute -left-3 w-6 h-6 bg-cyan-500 rounded-full border-4 border-[#050a19]"
-                ></div>
-                <p class="text-sm text-cyan-300">Sep 2022 - Aug 2026</p>
-                <h3 class="text-2xl font-bold text-white mt-1">
-                  Telkom University
-                </h3>
-                <p class="text-lg text-gray-400">
-                  Bachelor of Software Engineering, Informatics
-                </p>
-                <p class="mt-2 text-gray-300">GPA: 3.66 / 4.0</p>
-                <div class="mt-4">
-                  <a
-                    href="https://photos.app.goo.gl/FfuV1s8YuguEVBK47"
-                    target="_blank"
-                    class="documentation-button"
-                  >
-                    View Documentation &rarr;
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="projects" class="my-16 fade-in-section">
-          <h2 class="text-4xl font-bold text-center mb-12 hologram-glow">
-            Featured Projects
-          </h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div
-              class="glass-card hologram-border rounded-lg p-6 flex flex-col"
-            >
-              <h3 class="text-2xl font-bold text-white">BizGrow 2.0</h3>
-              <p class="text-gray-400 mt-2 flex-grow">
+              <h3>BizGrow 2.0</h3>
+              <span class="project-go" aria-hidden="true"
+                ><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg
+              ></span>
+              <p>
                 A web application to record and predict sales and stock for
                 Micro, Small Medium Enterprise (MSMEs).
               </p>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span class="project-tech">Laravel</span
-                ><span class="project-tech">Frontend</span
-                ><span class="project-tech">MySQL</span>
-              </div>
-              <a
-                href="https://github.com/Bizniz-Corp/BizGrow2.0"
-                target="_blank"
-                class="mt-6 text-cyan-300 font-semibold hover:text-white"
-                >View on GitHub &rarr;</a
-              >
-            </div>
-            <div
-              class="glass-card hologram-border rounded-lg p-6 flex flex-col"
+              <ul class="tags">
+                <li>Laravel</li>
+                <li>Frontend</li>
+                <li>MySQL</li>
+              </ul>
+              <span class="sr-only">View on GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="project"
+              href="https://github.com/AhmadFadliAkbar/ProjekAkhir-Sanbercode"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <h3 class="text-2xl font-bold text-white">
-                Final Project Sanbercode
-              </h3>
-              <p class="text-gray-400 mt-2 flex-grow">
+              <h3>Final Project Sanbercode</h3>
+              <span class="project-go" aria-hidden="true"
+                ><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg
+              ></span>
+              <p>
                 Automated End-to-End Testing of the OrangeHRM Web Application
-                Using Cypress with the Page Object Model (POM) Architecture
+                Using Cypress with the Page Object Model (POM) Architecture.
               </p>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span class="project-tech">Automation Testing</span
-                ><span class="project-tech">Cypress</span
-                ><span class="project-tech">POM</span>
-              </div>
-              <a
-                href="https://github.com/AhmadFadliAkbar/ProjekAkhir-Sanbercode"
-                target="_blank"
-                class="mt-6 text-cyan-300 font-semibold hover:text-white"
-                >View on GitHub &rarr;</a
-              >
-            </div>
-            <div
-              class="glass-card hologram-border rounded-lg p-6 flex flex-col"
+              <ul class="tags">
+                <li>Automation Testing</li>
+                <li>Cypress</li>
+                <li>POM</li>
+              </ul>
+              <span class="sr-only">View on GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="project"
+              href="https://github.com/AhmadFadliAkbar/SimpleAiChat"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <h3 class="text-2xl font-bold text-white">Chatbot AI</h3>
-              <p class="text-gray-400 mt-2 flex-grow">
+              <h3>Chatbot AI</h3>
+              <span class="project-go" aria-hidden="true"
+                ><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg
+              ></span>
+              <p>
                 Implemented a CI/CD pipeline for the SimpleAiChat application,
                 automating its testing and deployment.
               </p>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span class="project-tech">CI/CD</span
-                ><span class="project-tech">Docker</span
-                ><span class="project-tech">TypeScript</span>
-              </div>
-              <a
-                href="https://github.com/AhmadFadliAkbar/SimpleAiChat"
-                target="_blank"
-                class="mt-6 text-cyan-300 font-semibold hover:text-white"
-                >View on GitHub &rarr;</a
-              >
-            </div>
-          </div>
-        </section>
-
-        <section id="sport" class="my-16 fade-in-section">
-          <h2 class="text-4xl font-bold text-center mb-12 hologram-glow">
-            Sports
-          </h2>
-          <div
-            class="max-w-3xl mx-auto glass-card hologram-border rounded-lg p-8 text-center"
-          >
-            <p class="text-lg text-gray-300 mb-6">
-              Besides coding, I'm also passionate about sports. This activity is
-              my way to stay healthy and productive.
-            </p>
-            <a
-              href="https://photos.app.goo.gl/n6cjFvLTCcYWadM58"
-              target="_blank"
-              class="inline-block bg-cyan-500 text-gray-900 font-bold py-3 px-8 rounded-full hover:bg-cyan-400 transform hover:scale-105 transition-all duration-300"
-            >
-              View Gallery
+              <ul class="tags">
+                <li>CI/CD</li>
+                <li>Docker</li>
+                <li>TypeScript</li>
+              </ul>
+              <span class="sr-only">View on GitHub</span>
             </a>
-          </div>
-        </section>
+          </li>
+        </ul>
+      </section>
 
-        <section id="contact" class="my-16 fade-in-section">
-          <h2 class="text-4xl font-bold text-center mb-4 hologram-glow">
-            Get In Touch
-          </h2>
-          <p class="text-center text-lg text-gray-300 max-w-xl mx-auto mb-12">
-            Interested in collaborating or have a question? Don't hesitate to
-            reach out to me through any of the platforms below.
+      <section id="sport" class="wrap section">
+        <h2>Sport</h2>
+        <div>
+          <p class="statement">
+            Besides coding, I'm also passionate about sports. This activity is
+            my way to stay healthy and productive.
           </p>
-          <div class="max-w-4xl mx-auto flex flex-wrap justify-center gap-6">
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=afka.akbar@gmail.com"
-              class="contact-link"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-6 w-6 mr-3"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
+          <a
+            class="link"
+            href="https://photos.app.goo.gl/n6cjFvLTCcYWadM58"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View gallery</a
+          >
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="wrap">
+          <h2>Get in touch</h2>
+          <p>
+            Interested in collaborating or have a question? Don't hesitate to
+            reach out.
+          </p>
+          <a class="email" href="mailto:afka.akbar@gmail.com"
+            >afka.akbar@gmail.com</a
+          >
+          <ul class="socials">
+            <li>
+              <a
+                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=afka.akbar@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 7h18v11H3zM3 7l9 7 9-7" /></svg
+                ><span>Email</span></a
               >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                />
-              </svg>
-              Email
-            </a>
-            <a
-              href="https://www.linkedin.com/in/ahmadfadliakbar/"
-              target="_blank"
-              class="contact-link"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                class="mr-3"
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/ahmadfadliakbar/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                  /></svg
+                ><span>LinkedIn</span></a
               >
-                <path
-                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
-                />
-              </svg>
-              LinkedIn
-            </a>
-            <a
-              href="https://github.com/AhmadFadliAkbar"
-              target="_blank"
-              class="contact-link"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                class="mr-3"
+            </li>
+            <li>
+              <a
+                href="https://github.com/AhmadFadliAkbar"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                  /></svg
+                ><span>GitHub</span></a
               >
-                <path
-                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-                />
-              </svg>
-              GitHub
-            </a>
-            <a
-              href="https://www.instagram.com/afkaakbar_/"
-              target="_blank"
-              class="contact-link"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                class="mr-3"
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/afkaakbar_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.069-4.85.069s-3.584-.011-4.85-.069c-3.252-.149-4.771-1.664-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664-4.771 4.919-4.919.58-.027 1.135-.042 2.09-.054h.923v.001zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281-.073-1.689-.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"
+                  /></svg
+                ><span>Instagram</span></a
               >
-                <path
-                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.069-4.85.069s-3.584-.011-4.85-.069c-3.252-.149-4.771-1.664-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664-4.771 4.919-4.919.58-.027 1.135-.042 2.09-.054h.923v.001zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281-.073-1.689-.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"
-                />
-              </svg>
-              Instagram
-            </a>
-            <a
-              href="https://discordapp.com/users/621633364851687425"
-              target="_blank"
-              class="contact-link"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                fill="currentColor"
-                class="mr-3"
-                viewBox="0 0 16 16"
+            </li>
+            <li>
+              <a
+                href="https://discordapp.com/users/621633364851687425"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 5h16v11H10l-5 4v-4H4z" /></svg
+                ><span>Discord</span></a
               >
-                <path
-                  d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8.2 8.2 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.358 4.02-.012 5.822.007 7.643c.015 1.564.816 3.12 2.052 4.341a.04.04 0 0 0 .035.018l.243-.095a1.2 1.2 0 0 0 .1-.044c.488-.261 1.023-.633 1.478-1.083a.04.04 0 0 0-.02-.074.05.05 0 0 0-.064-.043 12.4 12.4 0 0 1-1.272-.887.05.05 0 0 1 .004-.085c.142-.086.293-.172.434-.254a.04.04 0 0 1 .043.003c.147.104.288.213.425.328a.04.04 0 0 0 .038.001c.6-.35.945-.667 1.205-.975a.04.04 0 0 0-.001-.057s-.02-.014-.04-.025a12.7 12.7 0 0 0-2.192-1.223.05.05 0 0 1-.021-.082c.22-.162.42-.337.595-.523a.05.05 0 0 1 .048-.007c.18.1.346.202.502.306a.05.05 0 0 0 .047.001c.722-.435 1.426-.819 2.126-1.104a.05.05 0 0 1 .051.013c.11.119.213.24.306.364a.05.05 0 0 0 .048.006c.152-.098.308-.2.456-.306a.05.05 0 0 1 .048.007c.175.186.375.361.595.523a.05.05 0 0 1-.021.082 12.7 12.7 0 0 0-2.192 1.223.05.05 0 0 0-.002.057c.26.308.605.625 1.205.975a.04.04 0 0 0 .038-.001c.137-.115.278-.224.426-.328a.04.04 0 0 1 .043-.003c.14.082.292.168.433.254a.05.05 0 0 1 .004.085 12.5 12.5 0 0 1-1.272.887.05.05 0 0 0-.064.043.04.04 0 0 0-.02.074c.455.45.99 822 1.478 1.083l.243.095a.04.04 0 0 0 .035-.018c1.236-1.22 2.037-2.777 2.052-4.341a13.3 13.3 0 0 0-.033-1.834.04.04 0 0 0-.021-.018Z"
-                />
-              </svg>
-              Discord
-            </a>
-          </div>
-        </section>
-      </div>
+            </li>
+          </ul>
+        </div>
+      </section>
     </main>
 
-    <footer class="text-center py-8 text-gray-500 relative z-10">
-      <p>
-        &copy; <span id="year"></span> Ahmad Fadli Akbar. Built with
-        <span class="text-cyan-400">&hearts;</span> and code.
-      </p>
+    <footer class="wrap footer">
+      <p>&copy; <span id="year">2026</span> Ahmad Fadli Akbar</p>
+      <a href="#home">Back to top</a>
     </footer>
 
     <script src="index.js" defer></script>
