@@ -1,1 +1,3 @@
-Link: afadliakbar.site
+Link: 
+afadliakbar.site
+afadliakbar.pages.dev
